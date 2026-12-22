@@ -1,26 +1,5 @@
 import React, { useRef, useState } from "react";
 
-export function SectionHeader({ eyebrow, title }) {
-  return (
-    <div className="mb-12 text-center sm:mb-16">
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#0F6B5C]">
-        {eyebrow}
-      </p>
-      <h2
-        className="mx-auto max-w-3xl bg-clip-text font-bold tracking-tight text-transparent"
-        style={{
-          fontSize: "clamp(2.4rem, 5.8vw, 4.75rem)",
-          lineHeight: 1.06,
-          paddingBottom: "0.16em",
-          backgroundImage: "linear-gradient(180deg, #141416 0%, #3F3F46 100%)"
-        }}
-      >
-        {title}
-      </h2>
-    </div>
-  );
-}
-
 export function MagneticButton({
   children,
   variant = "primary",

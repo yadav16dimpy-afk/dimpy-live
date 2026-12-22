@@ -198,7 +198,7 @@ export function HeroCover({ onOpenProject }) {
                     className="duo-bento-widget"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onOpenProject(PORTFOLIO.projects[0]);
+                      onOpenProject("onboarding");
                     }}
                   >
                     <span className="widget-kicker">HR EXPERIENCE</span>
@@ -210,12 +210,12 @@ export function HeroCover({ onOpenProject }) {
                     className="duo-bento-widget widget-tint"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onOpenProject(PORTFOLIO.projects[2]);
+                      onOpenProject("roomly");
                     }}
                   >
-                    <span className="widget-kicker">CYBERHUB VENTURE</span>
-                    <strong>Pop-up</strong>
-                    <span className="widget-foot">Retail &middot; 2 months</span>
+                    <span className="widget-kicker">FOUNDER</span>
+                    <strong>Roomly</strong>
+                    <span className="widget-foot">AI room makeovers</span>
                   </button>
                 </div>
 
@@ -223,7 +223,7 @@ export function HeroCover({ onOpenProject }) {
                   <span className="inner-kicker">INTRO</span>
                   <h2 className="inner-greeting-title">Hey, I&rsquo;m Dimpy.</h2>
                   <p className="inner-intro-line">
-                    HR professional and Masters&rsquo; Union PGP &rsquo;27 student, using data to help people do well at work.
+                    HR by profession, builder by habit.
                   </p>
                 </div>
 
@@ -241,18 +241,10 @@ export function HeroCover({ onOpenProject }) {
                     <span className="duo-app-icon icon-dark">&#128266;</span>
                     <span className="duo-app-label">{voiceLabel}</span>
                   </button>
-                  <button
-                    type="button"
-                    className="duo-app-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onOpenProject(PORTFOLIO.projects[1]);
-                    }}
-                    title="Open People & Podcast Case Study"
-                  >
-                    <span className="duo-app-icon icon-emerald">&#127897;</span>
-                    <span className="duo-app-label">Podcast</span>
-                  </button>
+                  <a href="#projects" className="duo-app-btn" onClick={(e) => e.stopPropagation()} title="See my projects">
+                    <span className="duo-app-icon icon-emerald">&#9733;</span>
+                    <span className="duo-app-label">Work</span>
+                  </a>
                   <a
                     href="#about"
                     className="duo-app-btn"
@@ -361,7 +353,7 @@ export function HeroCover({ onOpenProject }) {
                       className="lock-notif"
                       onClick={(e) => {
                         e.stopPropagation();
-                        onOpenProject(PORTFOLIO.projects[n.caseIndex] || PORTFOLIO.projects[0]);
+                        onOpenProject(n.projectId);
                       }}
                     >
                       <span
@@ -370,11 +362,11 @@ export function HeroCover({ onOpenProject }) {
                         }`}
                         aria-hidden="true"
                       >
-                        {n.iconType === "mic" ? (
+                        {n.iconType === "home" ? (
                           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                            <line x1="12" x2="12" y1="19" y2="22" />
+                            <path d="M3 11 12 3l9 8" />
+                            <path d="M5 10v10h14V10" />
+                            <path d="M10 20v-6h4v6" />
                           </svg>
                         ) : (
                           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
