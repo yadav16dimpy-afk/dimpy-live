@@ -22,7 +22,7 @@ export default function App() {
   const openById = (id) => setProject(PORTFOLIO.projects.find((p) => p.id === id));
 
   return (
-    <div id="top" className="min-h-screen bg-white font-sans text-[#141416] antialiased selection:bg-[#0F6B5C] selection:text-white">
+    <div id="top" className="page-bg min-h-screen font-sans text-[#141416] antialiased selection:bg-[#0F6B5C] selection:text-white">
       <ScrollProgress />
       <HeaderNav resumeUrl={PORTFOLIO.owner.resumeUrl} />
       <main>

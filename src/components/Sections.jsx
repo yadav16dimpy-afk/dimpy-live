@@ -61,29 +61,31 @@ export function ProjectsSection({ onSelectProject }) {
   return (
     <section id="projects" className="section">
       <Title>Things I've made</Title>
-      <div className="mt-12 flex flex-col gap-6 sm:mt-16">
+      <div className="project-grid mt-10 sm:mt-12">
         {PORTFOLIO.projects.map((p, i) => (
-          <article key={p.id} className={`project-card tone-${p.tone}`} style={{ "--i": i }}>
+          <Reveal key={p.id} delay={(i % 2) * 120}>
+          <article className="project-card">
+            <div className={`project-visual tone-${p.tone}`}><ProjectVisual type={p.visual} /></div>
             <div className="project-copy">
-              <p className="text-sm font-semibold opacity-75">{p.role} · {p.date}</p>
               <div>
+                <p className="text-sm font-medium text-zinc-600">{p.role} · {p.date}</p>
                 <h3>{p.title}</h3>
-                <p className="mt-4 max-w-[26ch] text-lg leading-snug sm:text-xl">{p.line}</p>
+                <p className="mt-2 text-base leading-snug">{p.line}</p>
               </div>
-              <div className="flex flex-wrap items-end justify-between gap-6">
-                <dl className="flex gap-8">
+              <div className="flex items-end justify-between gap-4">
+                <dl className="flex gap-6">
                   {p.metrics.map((m) => (
                     <div key={m.label} className="flex flex-col-reverse">
-                      <dt className="text-sm opacity-75">{m.label}</dt>
-                      <dd className="text-3xl font-bold tracking-tight sm:text-4xl"><CountUp value={m.value} /></dd>
+                      <dt className="text-sm text-zinc-600">{m.label}</dt>
+                      <dd className="display-type text-3xl text-[#0F6B5C]"><CountUp value={m.value} /></dd>
                     </div>
                   ))}
                 </dl>
-                <button type="button" className="round-btn" onClick={() => onSelectProject(p)} aria-label={`More about ${p.title}`}><Plus className="h-6 w-6" /></button>
+                <button type="button" className="round-btn" onClick={() => onSelectProject(p)} aria-label={`More about ${p.title}`}><Plus className="h-5 w-5" /></button>
               </div>
             </div>
-            <div className="project-visual"><ProjectVisual type={p.visual} /></div>
           </article>
+          </Reveal>
         ))}
       </div>
     </section>
@@ -100,7 +102,7 @@ export function ExperienceSection() {
           <Reveal key={job.company} delay={i * 180} className="timeline-item">
             <p className="text-base font-semibold text-[#0F6B5C]">{job.period}</p>
             <div>
-              <h3 className="text-3xl font-bold tracking-tight sm:text-4xl">{job.company}</h3>
+              <h3 className="display-type text-3xl sm:text-4xl">{job.company}</h3>
               <p className="mt-1 text-base text-zinc-600">{job.role}</p>
               <ul className="mt-5 flex flex-wrap gap-2.5">
                 {job.points.map((pt) => <li key={pt} className="chip">{pt}</li>)}
@@ -130,7 +132,7 @@ function TiltCard({ win }) {
       <div className="big-number"><CountUp value={win.value} /></div>
       <div>
         <h3 className="text-lg font-bold">{win.title}</h3>
-        <p className="mt-1 text-sm text-white/75">{win.detail}</p>
+        <p className="mt-1 text-sm text-zinc-600">{win.detail}</p>
       </div>
     </div>
   );
@@ -151,7 +153,7 @@ export function WinsSection() {
 
 const SCATTER = [
   { x: "4%", y: "10%", r: -8 },
-  { x: "28%", y: "26%", r: 5 },
+  { x: "29%", y: "26%", r: 5 },
   { x: "51%", y: "6%", r: -4 },
   { x: "73%", y: "24%", r: 8 }
 ];
@@ -243,18 +245,18 @@ export function ContactSection({ onOpenContact }) {
   };
   return (
     <section id="contact" className="contact-band">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-5xl">
         <Title>Let's talk people</Title>
         <button type="button" onClick={copyEmail} className="email-btn">
           {owner.email}
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <MagneticButton variant="secondary" onClick={onOpenContact}>Say hello</MagneticButton>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <MagneticButton variant="primary" onClick={onOpenContact}>Say hello</MagneticButton>
           <MagneticButton variant="secondary" href={owner.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</MagneticButton>
           <MagneticButton variant="secondary" href={owner.resumeUrl} target="_blank" rel="noreferrer">See my CV</MagneticButton>
         </div>
-        <footer className="mt-24 text-sm text-white/70">© {new Date().getFullYear()} {owner.name}</footer>
+        <footer className="mt-24 text-sm text-zinc-600">© {new Date().getFullYear()} {owner.name}</footer>
       </div>
     </section>
   );

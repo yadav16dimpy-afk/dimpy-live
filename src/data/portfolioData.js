@@ -37,7 +37,7 @@ export const PORTFOLIO = {
     {
       id: "roomly",
       visual: "room",
-      tone: "coral",
+      tone: "blue",
       role: "Founder",
       date: "Oct 2026",
       title: "Roomly",
@@ -55,7 +55,7 @@ export const PORTFOLIO = {
     {
       id: "ether",
       visual: "stall",
-      tone: "yellow",
+      tone: "blush",
       role: "Co-Founder",
       date: "Jul – Sep 2026",
       title: "House of Ether",
@@ -73,7 +73,7 @@ export const PORTFOLIO = {
     {
       id: "onboarding",
       visual: "path",
-      tone: "green",
+      tone: "blush",
       role: "HR Executive, Absolute",
       date: "Dec 2025",
       title: "A better first day",
