@@ -31,6 +31,9 @@ export function ProjectModal({ project, onClose }) {
         <ul className="mt-8 space-y-4 text-lg leading-snug">
           {project.points.map((pt) => <li key={pt}>{pt}</li>)}
         </ul>
+        {project.link && (
+          <a className="project-link mt-8" href={project.link.href} target="_blank" rel="noreferrer">{project.link.label} &#8599;</a>
+        )}
       </div>
     </div>
   );

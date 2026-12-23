@@ -1,90 +1,38 @@
 import React, { useEffect, useState } from "react";
 import { prefersReducedMotion, useInView } from "./motion";
 
-function Room({ styled }) {
-  const c = styled
-    ? { wall: "#DCE9F8", floor: "#C9D6D6", sofa: "#0F6B5C", cushion: "#A9CFC6", window: "#FFFFFF" }
-    : { wall: "#E7E5E1", floor: "#CFCBC4", sofa: "#ABA7A0", cushion: "#BDB9B2", window: "#F3F2EF" };
-  return (
-    <svg viewBox="0 46 400 200" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <rect width="400" height="300" fill={c.wall} />
-      <rect y="215" width="400" height="85" fill={c.floor} />
-      <rect x="48" y="45" width="86" height="96" rx="4" fill="#fff" />
-      <rect x="54" y="51" width="74" height="84" fill={c.window} />
-      <path d="M91 51v84M54 93h74" stroke="#fff" strokeWidth="5" />
-      {styled && (
-        <g>
-          <circle cx="110" cy="70" r="9" fill="#A9CFC6" />
-          <path d="M40 38h26c0 45-4 80-16 112H40zM142 38h-26c0 45 4 80 16 112h10z" fill="#fff" opacity=".85" />
-          <rect x="172" y="52" width="52" height="66" rx="3" fill="#fff" />
-          <circle cx="198" cy="80" r="15" fill="#5FA596" />
-          <path d="M178 112c8-18 30-18 40 0z" fill="#0F6B5C" />
-          <rect x="236" y="66" width="38" height="38" rx="3" fill="#141416" />
-          <path d="M244 96l11-20 11 20z" fill="#A9CFC6" />
-          <ellipse cx="205" cy="256" rx="150" ry="25" fill="#F8F8F7" />
-          <ellipse cx="205" cy="256" rx="118" ry="17" fill="none" stroke="#5FA596" strokeWidth="3" />
-          <path d="M340 236V112" stroke="#141416" strokeWidth="4" />
-          <path d="M318 112l10-34h24l10 34z" fill="#A9CFC6" />
-          <path d="M340 112l-46 104h92z" fill="#FFFFFF" opacity=".35" />
-          <path d="M58 212c-22-26-20-50-14-64 12 14 18 34 16 64zM62 212c-2-36 8-56 24-66 4 22-4 48-22 66zM60 212c-4-30-2-58 4-78 10 22 10 52 0 78z" fill="#0F6B5C" />
-          <path d="M42 208h38l-6 34H48z" fill="#fff" />
-        </g>
-      )}
-      <rect x="112" y="156" width="186" height="58" rx="16" fill={c.sofa} />
-      <rect x="98" y="180" width="214" height="48" rx="14" fill={c.sofa} />
-      <path d="M205 162v60" stroke="#000" opacity=".12" strokeWidth="2" />
-      <rect x="126" y="166" width="38" height="34" rx="8" fill={c.cushion} transform="rotate(-8 145 183)" />
-      {styled && <rect x="246" y="166" width="38" height="34" rx="8" fill="#5FA596" transform="rotate(8 265 183)" />}
-      <path d="M118 228v12M292 228v12" stroke="#141416" strokeWidth="5" strokeLinecap="round" />
-    </svg>
-  );
-}
+const ROOM_STYLES = [
+  { src: "./assets/roomly-warm-minimal.jpg", name: "Warm minimal", pos: "center 58%" },
+  { src: "./assets/roomly-earthy-retreat.jpg", name: "Earthy retreat" },
+  { src: "./assets/roomly-coastal-calm.jpg", name: "Coastal calm" },
+  { src: "./assets/roomly-modern-indian.jpg", name: "Modern Indian" }
+];
 
+// Fades through the room styles offered on the Roomly site; tap for the next one.
 function RoomVisual() {
-  const [ref, inView] = useInView(0.5);
-  const [split, setSplit] = useState(88);
-  const [touched, setTouched] = useState(false);
+  const [ref, inView] = useInView(0.3);
+  const [current, setCurrent] = useState(0);
 
   useEffect(() => {
-    if (!inView || touched) return;
-    if (prefersReducedMotion()) {
-      setSplit(50);
-      return;
-    }
-    const start = performance.now();
-    let frame;
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / 2200);
-      setSplit(50 + 38 * Math.cos(t * Math.PI * 2.5) * (1 - t) + 0);
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, touched]);
+    if (!inView || prefersReducedMotion()) return;
+    const timer = setTimeout(() => setCurrent((c) => (c + 1) % ROOM_STYLES.length), 2800);
+    return () => clearTimeout(timer);
+  }, [inView, current]);
 
   return (
-    <div ref={ref} className="room-visual absolute inset-0">
-      <Room styled />
-      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
-        <Room />
-      </div>
-      <div className="room-handle" style={{ left: `${split}%` }} aria-hidden="true">
-        <span>&#8596;</span>
-      </div>
-      <span className="visual-tag left-4" aria-hidden="true">Before</span>
-      <span className="visual-tag right-4" aria-hidden="true">After</span>
-      <input
-        type="range"
-        min="0"
-        max="100"
-        value={Math.round(split)}
-        aria-label="Compare the illustrated room before and after its makeover"
-        onChange={(e) => {
-          setTouched(true);
-          setSplit(Number(e.target.value));
-        }}
-      />
-    </div>
+    <button
+      ref={ref}
+      type="button"
+      className="room-visual"
+      aria-label={`Roomly room style: ${ROOM_STYLES[current].name}. Show the next style`}
+      onClick={() => setCurrent((c) => (c + 1) % ROOM_STYLES.length)}
+    >
+      {ROOM_STYLES.map((style, i) => (
+        <img key={style.name} src={style.src} alt="" className={i === current ? "is-current" : ""} style={{ objectPosition: style.pos }} />
+      ))}
+      <span className="room-logo"><img src="./assets/roomly-logo.png" alt="" /></span>
+      <span key={current} className="visual-tag right-4">{ROOM_STYLES[current].name}</span>
+    </button>
   );
 }
 

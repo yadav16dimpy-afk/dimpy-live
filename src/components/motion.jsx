@@ -11,8 +11,9 @@ export function useInView(threshold = 0.2) {
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
+      (entries) => {
+        // Several updates can arrive together after a jump, so check them all.
+        if (entries.some((entry) => entry.isIntersecting)) {
           setInView(true);
           observer.disconnect();
         }

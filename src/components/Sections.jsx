@@ -69,7 +69,12 @@ export function ProjectsSection({ onSelectProject }) {
             <div className="project-copy">
               <div>
                 <p className="text-sm font-medium text-zinc-600">{p.role} · {p.date}</p>
-                <h3>{p.title}</h3>
+                <div className="flex items-center justify-between gap-3">
+                  <h3>{p.title}</h3>
+                  {p.link && (
+                    <a className="project-link" href={p.link.href} target="_blank" rel="noreferrer">{p.link.label} &#8599;</a>
+                  )}
+                </div>
                 <p className="mt-2 text-base leading-snug">{p.line}</p>
               </div>
               <div className="flex items-end justify-between gap-4">

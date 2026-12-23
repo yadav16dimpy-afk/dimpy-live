@@ -40,6 +40,7 @@ export const PORTFOLIO = {
       role: "Founder",
       date: "Oct 2026",
       title: "Roomly",
+      link: { href: "https://www.myroomly.in/", label: "Visit Roomly" },
       line: "An AI app that gives your room a makeover.",
       metrics: [
         { value: "71.8%", label: "scroll depth" },
