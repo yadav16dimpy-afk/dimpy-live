@@ -19,8 +19,8 @@ export function HeaderNav({ resumeUrl }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolledPastHero
-          ? "border-b border-zinc-200/80 bg-white/90 py-3 text-[#141416] backdrop-blur-md"
-          : "border-b border-transparent bg-transparent py-4 text-[#141416]"
+          ? "bg-[#f8f8f7]/60 py-3 text-[#141416] backdrop-blur-xl"
+          : "bg-transparent py-4 text-[#141416]"
       }`}
     >
       <div className="mx-auto flex w-[min(1160px,calc(100%-48px))] items-center justify-between gap-4">
@@ -147,8 +147,6 @@ export function HeroCover({ onOpenProject }) {
   return (
     <section className="band-cover hero-band" id="coverHero">
       <div className="cover-sticky-viewport">
-        <div className="cover-aura-glow" aria-hidden="true" />
-
         <div
           className={`cover-stage-wrap ${isSmooth ? "is-smooth" : ""} ${isUnfolded ? "is-open" : ""}`}
           style={{ "--fold": foldProgress.toFixed(4) }}

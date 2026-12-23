@@ -3,7 +3,7 @@ import { prefersReducedMotion, useInView } from "./motion";
 
 function Room({ styled }) {
   const c = styled
-    ? { wall: "#DCE9F8", floor: "#D8C7BC", sofa: "#0F6B5C", cushion: "#F3BFC9", window: "#F6D2D9" }
+    ? { wall: "#DCE9F8", floor: "#C9D6D6", sofa: "#0F6B5C", cushion: "#A9CFC6", window: "#FFFFFF" }
     : { wall: "#E7E5E1", floor: "#CFCBC4", sofa: "#ABA7A0", cushion: "#BDB9B2", window: "#F3F2EF" };
   return (
     <svg viewBox="0 46 400 200" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
@@ -14,17 +14,17 @@ function Room({ styled }) {
       <path d="M91 51v84M54 93h74" stroke="#fff" strokeWidth="5" />
       {styled && (
         <g>
-          <circle cx="110" cy="70" r="9" fill="#F3BFC9" />
+          <circle cx="110" cy="70" r="9" fill="#A9CFC6" />
           <path d="M40 38h26c0 45-4 80-16 112H40zM142 38h-26c0 45 4 80 16 112h10z" fill="#fff" opacity=".85" />
           <rect x="172" y="52" width="52" height="66" rx="3" fill="#fff" />
-          <circle cx="198" cy="80" r="15" fill="#DE8496" />
+          <circle cx="198" cy="80" r="15" fill="#5FA596" />
           <path d="M178 112c8-18 30-18 40 0z" fill="#0F6B5C" />
           <rect x="236" y="66" width="38" height="38" rx="3" fill="#141416" />
-          <path d="M244 96l11-20 11 20z" fill="#F3BFC9" />
-          <ellipse cx="205" cy="256" rx="150" ry="25" fill="#FBEFF1" />
-          <ellipse cx="205" cy="256" rx="118" ry="17" fill="none" stroke="#DE8496" strokeWidth="3" />
+          <path d="M244 96l11-20 11 20z" fill="#A9CFC6" />
+          <ellipse cx="205" cy="256" rx="150" ry="25" fill="#F8F8F7" />
+          <ellipse cx="205" cy="256" rx="118" ry="17" fill="none" stroke="#5FA596" strokeWidth="3" />
           <path d="M340 236V112" stroke="#141416" strokeWidth="4" />
-          <path d="M318 112l10-34h24l10 34z" fill="#F3BFC9" />
+          <path d="M318 112l10-34h24l10 34z" fill="#A9CFC6" />
           <path d="M340 112l-46 104h92z" fill="#FFFFFF" opacity=".35" />
           <path d="M58 212c-22-26-20-50-14-64 12 14 18 34 16 64zM62 212c-2-36 8-56 24-66 4 22-4 48-22 66zM60 212c-4-30-2-58 4-78 10 22 10 52 0 78z" fill="#0F6B5C" />
           <path d="M42 208h38l-6 34H48z" fill="#fff" />
@@ -34,7 +34,7 @@ function Room({ styled }) {
       <rect x="98" y="180" width="214" height="48" rx="14" fill={c.sofa} />
       <path d="M205 162v60" stroke="#000" opacity=".12" strokeWidth="2" />
       <rect x="126" y="166" width="38" height="34" rx="8" fill={c.cushion} transform="rotate(-8 145 183)" />
-      {styled && <rect x="246" y="166" width="38" height="34" rx="8" fill="#DE8496" transform="rotate(8 265 183)" />}
+      {styled && <rect x="246" y="166" width="38" height="34" rx="8" fill="#5FA596" transform="rotate(8 265 183)" />}
       <path d="M118 228v12M292 228v12" stroke="#141416" strokeWidth="5" strokeLinecap="round" />
     </svg>
   );
@@ -118,7 +118,7 @@ function PathVisual() {
             <path d={`M${s.x - 9} ${s.y + 10}a9 8 0 0 1 18 0z`} fill="#fff" />
             {i > 0 && (
               <g>
-                <circle cx={s.x + 27} cy={s.y} r="15" fill="#F6D2D9" />
+                <circle cx={s.x + 27} cy={s.y} r="15" fill="#FFFFFF" />
                 <circle cx={s.x + 27} cy={s.y - 4} r="4" fill="#0B4F44" />
                 <path d={`M${s.x + 20} ${s.y + 8}a7 6 0 0 1 14 0z`} fill="#0B4F44" />
               </g>
@@ -142,7 +142,7 @@ function ChartVisual() {
           ))}
         </div>
         <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-          <path className="chart-line" d="M2 30C16 26 20 12 34 18S54 32 68 20 86 8 98 6" fill="none" stroke="#DE8496" strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+          <path className="chart-line" d="M2 30C16 26 20 12 34 18S54 32 68 20 86 8 98 6" fill="none" stroke="#5FA596" strokeWidth="3" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
         </svg>
         <p>Illustration, not real data</p>
       </div>

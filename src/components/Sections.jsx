@@ -45,7 +45,7 @@ export function AboutSection() {
           <span key={i} aria-hidden="true" className={progress > i / words.length ? "is-lit" : ""}>{w} </span>
         ))}
       </h2>
-      <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 sm:mt-24 lg:grid-cols-4">
+      <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 text-center sm:mt-20 lg:grid-cols-4">
         {PORTFOLIO.about.stats.map((s, i) => (
           <Reveal key={s.label} delay={i * 90}>
             <div className="big-number"><CountUp value={s.value} /></div>
@@ -64,8 +64,8 @@ export function ProjectsSection({ onSelectProject }) {
       <div className="project-grid mt-10 sm:mt-12">
         {PORTFOLIO.projects.map((p, i) => (
           <Reveal key={p.id} delay={(i % 2) * 120}>
-          <article className="project-card">
-            <div className={`project-visual tone-${p.tone}`}><ProjectVisual type={p.visual} /></div>
+          <article className="glass project-card">
+            <div className={"project-visual"}><ProjectVisual type={p.visual} /></div>
             <div className="project-copy">
               <div>
                 <p className="text-sm font-medium text-zinc-600">{p.role} · {p.date}</p>
@@ -97,7 +97,7 @@ export function ExperienceSection() {
   return (
     <section id="experience" className="section">
       <Title>Where I've worked</Title>
-      <div ref={ref} className={`timeline mt-12 sm:mt-16 ${inView ? "is-in" : ""}`}>
+      <div ref={ref} className={`timeline ${inView ? "is-in" : ""}`}>
         {PORTFOLIO.experience.map((job, i) => (
           <Reveal key={job.company} delay={i * 180} className="timeline-item">
             <p className="text-base font-semibold text-[#0F6B5C]">{job.period}</p>
@@ -105,7 +105,7 @@ export function ExperienceSection() {
               <h3 className="display-type text-3xl sm:text-4xl">{job.company}</h3>
               <p className="mt-1 text-base text-zinc-600">{job.role}</p>
               <ul className="mt-5 flex flex-wrap gap-2.5">
-                {job.points.map((pt) => <li key={pt} className="chip">{pt}</li>)}
+                {job.points.map((pt) => <li key={pt} className="glass chip">{pt}</li>)}
               </ul>
             </div>
           </Reveal>
@@ -128,7 +128,7 @@ function TiltCard({ win }) {
     ref.current.style.setProperty("--ry", "0deg");
   };
   return (
-    <div ref={ref} className="tilt-card" onPointerMove={tilt} onPointerLeave={reset}>
+    <div ref={ref} className="glass tilt-card" onPointerMove={tilt} onPointerLeave={reset}>
       <div className="big-number"><CountUp value={win.value} /></div>
       <div>
         <h3 className="text-lg font-bold">{win.title}</h3>
@@ -152,18 +152,18 @@ export function WinsSection() {
 }
 
 const SCATTER = [
-  { x: "4%", y: "10%", r: -8 },
-  { x: "29%", y: "26%", r: 5 },
-  { x: "51%", y: "6%", r: -4 },
-  { x: "73%", y: "24%", r: 8 }
+  { x: "1%", y: "9%", r: -7 },
+  { x: "27%", y: "20%", r: 4 },
+  { x: "53%", y: "7%", r: -4 },
+  { x: "78%", y: "17%", r: 7 }
 ];
 
-function Polaroid({ photo, spot, z, onGrab }) {
+function PhotoPhone({ photo, spot, z, onGrab }) {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const drag = useRef(null);
   return (
     <figure
-      className="polaroid"
+      className="photo-phone"
       style={{ "--x": spot.x, "--y": spot.y, "--r": `${spot.r}deg`, "--dx": `${pos.x}px`, "--dy": `${pos.y}px`, zIndex: z }}
       onPointerDown={(e) => {
         if (e.pointerType !== "mouse") return;
@@ -188,10 +188,10 @@ export function PhotosSection() {
   return (
     <section id="photos" className="section">
       <Title>Off the CV</Title>
-      <p className="mt-4 hidden text-base text-zinc-600 md:block">Go on, move the photos around.</p>
+      <p className="mt-3 hidden text-center text-base text-zinc-600 md:block">Go on, move the photos around.</p>
       <div ref={ref} className={`photo-table ${inView ? "is-in" : ""}`}>
         {PORTFOLIO.photos.map((p, i) => (
-          <Polaroid key={p.src} photo={p} spot={SCATTER[i]} z={order.indexOf(i) + 1} onGrab={() => setOrder((o) => [...o.filter((n) => n !== i), i])} />
+          <PhotoPhone key={p.src} photo={p} spot={SCATTER[i]} z={order.indexOf(i) + 1} onGrab={() => setOrder((o) => [...o.filter((n) => n !== i), i])} />
         ))}
       </div>
     </section>
@@ -203,9 +203,9 @@ export function LearningSection() {
     <section id="education" className="pb-20 sm:pb-28">
       <div className="section !pb-0">
         <Title>Always learning</Title>
-        <ul className="mt-10 border-t border-zinc-300 sm:mt-14">
+        <ul className="glass edu-panel">
           {PORTFOLIO.education.map((e, i) => (
-            <li key={e.name} className="border-b border-zinc-300">
+            <li key={e.name} className="edu-item">
               <Reveal delay={i * 80} className="edu-row">
                 <strong>{e.name}</strong>
                 <span>{e.detail}</span>
@@ -221,7 +221,7 @@ export function LearningSection() {
           <div key={r} className={`skill-track ${r ? "is-reverse" : ""}`}>
             {[0, 1].map((half) => (
               <ul key={half} aria-hidden={half === 1}>
-                {row.map((s) => <li key={s}>{s}</li>)}
+                {row.map((s) => <li key={s} className="glass">{s}</li>)}
               </ul>
             ))}
           </div>

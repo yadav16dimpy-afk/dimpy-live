@@ -22,7 +22,7 @@ export function ProjectModal({ project, onClose }) {
 
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="projectTitle" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={`modal-card tone-${project.tone}`}>
+      <div className={"modal-card"}>
         <button ref={closeRef} type="button" onClick={onClose} aria-label="Close" className="round-btn absolute right-5 top-5">
           <X className="h-5 w-5" />
         </button>
