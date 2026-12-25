@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from "react";
 import { HeaderNav, HeroCover } from "./components/HeroCover";
+import { FlyingMessage, HireSection } from "./components/HireMessage";
 import { ContactModal } from "./components/Modals";
 import { ProjectModal } from "./components/ProjectModal";
 import {
@@ -34,8 +35,10 @@ export default function App() {
         <WinsSection />
         <PhotosSection />
         <LearningSection />
+        <HireSection onOpenContact={() => setContactOpen(true)} />
         <ContactSection onOpenContact={() => setContactOpen(true)} />
       </main>
+      <FlyingMessage />
       <ProjectModal project={project} onClose={closeProject} />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>

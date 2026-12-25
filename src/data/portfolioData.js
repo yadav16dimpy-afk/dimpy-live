@@ -142,6 +142,18 @@ export const PORTFOLIO = {
     ["HR Analytics", "Power BI", "Excel", "Keka HRMS", "HRIS & ATS", "Canva", "AI & Automation", "Product Management"]
   ],
 
+  hire: {
+    preview: "Why should you hire me? Open to find out.",
+    messages: [
+      { from: "dimpy", text: "Hey, you made it to the end!" },
+      { from: "you", text: "So, why should I hire you?" },
+      { from: "dimpy", text: "I know people. 300+ hires onboarded, and a 10-member team built from scratch." },
+      { from: "dimpy", text: "I know numbers. 30% costs saved across 3 offices." },
+      { from: "dimpy", text: "And I build. Roomly, plus a snack venture that made ₹1.3L in 2 months." },
+      { from: "dimpy", text: "Shall we talk?" }
+    ]
+  },
+
   contact: {
     topics: ["HRBP role", "HR Analytics role", "Roomly or House of Ether", "Just saying hi"]
   }

@@ -385,6 +385,21 @@ export function HeroCover({ onOpenProject }) {
                       </span>
                     </div>
                   ))}
+                  <a href="#why" className="lock-notif" onClick={(e) => e.stopPropagation()}>
+                    <span className="notif-badge notif-emerald" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor">
+                        <path d="M12 3C6.5 3 2 6.8 2 11.4c0 2.7 1.5 5 3.900 6.600L5 21.500l4.300-2c.9.2 1.800.3 2.700.3 5.500 0 10-3.800 10-8.400S17.500 3 12 3Z" />
+                      </svg>
+                    </span>
+                    <div className="notif-body">
+                      <div className="notif-inline">
+                        <strong>Message</strong>
+                        <span className="notif-dot">&middot;</span>
+                        <span className="notif-sub">Why hire me?</span>
+                      </div>
+                    </div>
+                    <span className="notif-chevron" aria-hidden="true">&rsaquo;</span>
+                  </a>
                 </div>
 
                 <div className="lockscreen-bottom-bar">
