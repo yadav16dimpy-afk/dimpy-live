@@ -36,7 +36,7 @@ export default function App() {
         <PhotosSection />
         <LearningSection />
         <HireSection onOpenContact={() => setContactOpen(true)} />
-        <ContactSection onOpenContact={() => setContactOpen(true)} />
+        <ContactSection />
       </main>
       <FlyingMessage />
       <ProjectModal project={project} onClose={closeProject} />

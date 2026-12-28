@@ -242,7 +242,7 @@ export function LearningSection() {
   );
 }
 
-export function ContactSection({ onOpenContact }) {
+export function ContactSection() {
   const { owner } = PORTFOLIO;
   const [copied, setCopied] = useState(false);
   const copyEmail = async () => {
@@ -263,8 +263,7 @@ export function ContactSection({ onOpenContact }) {
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <MagneticButton variant="primary" onClick={onOpenContact}>Say hello</MagneticButton>
-          <MagneticButton variant="secondary" href={owner.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</MagneticButton>
+          <MagneticButton variant="primary" href={owner.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</MagneticButton>
           <MagneticButton variant="secondary" href={owner.resumeUrl} target="_blank" rel="noreferrer">See my CV</MagneticButton>
         </div>
         <footer className="mt-24 text-sm text-zinc-600">© {new Date().getFullYear()} {owner.name}</footer>

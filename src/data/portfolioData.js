@@ -164,6 +164,6 @@ export const PORTFOLIO = {
   },
 
   contact: {
-    topics: ["HRBP role", "HR Analytics role", "Roomly or House of Ether", "Just saying hi"]
+    topics: ["HRBP role", "HR Analytics role", "Roomly or House of Ether", "Something else"]
   }
 };
