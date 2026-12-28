@@ -1,38 +1,51 @@
 import React, { useEffect, useState } from "react";
 import { prefersReducedMotion, useInView } from "./motion";
 
-const ROOM_STYLES = [
-  { src: "./assets/roomly-warm-minimal.jpg", name: "Warm minimal", pos: "center 58%" },
-  { src: "./assets/roomly-earthy-retreat.jpg", name: "Earthy retreat" },
-  { src: "./assets/roomly-coastal-calm.jpg", name: "Coastal calm" },
-  { src: "./assets/roomly-modern-indian.jpg", name: "Modern Indian" }
-];
-
-// Fades through the room styles offered on the Roomly site; tap for the next one.
+// Roomly's own before and after example. It sweeps by itself until someone drags it.
 function RoomVisual() {
   const [ref, inView] = useInView(0.3);
-  const [current, setCurrent] = useState(0);
+  const [split, setSplit] = useState(50);
+  const [touched, setTouched] = useState(false);
 
   useEffect(() => {
-    if (!inView || prefersReducedMotion()) return;
-    const timer = setTimeout(() => setCurrent((c) => (c + 1) % ROOM_STYLES.length), 2800);
-    return () => clearTimeout(timer);
-  }, [inView, current]);
+    if (!inView || touched || prefersReducedMotion()) return;
+    const start = performance.now();
+    let frame;
+    const tick = (now) => {
+      // Eased so it rests at each end long enough to compare.
+      const wave = Math.sin((now - start) / 1300);
+      setSplit(50 + 42 * Math.sign(wave) * Math.pow(Math.abs(wave), 0.45));
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, touched]);
 
   return (
-    <button
-      ref={ref}
-      type="button"
-      className="room-visual"
-      aria-label={`Roomly room style: ${ROOM_STYLES[current].name}. Show the next style`}
-      onClick={() => setCurrent((c) => (c + 1) % ROOM_STYLES.length)}
-    >
-      {ROOM_STYLES.map((style, i) => (
-        <img key={style.name} src={style.src} alt="" className={i === current ? "is-current" : ""} style={{ objectPosition: style.pos }} />
-      ))}
+    <div ref={ref} className="room-visual" style={{ "--split": `${split}%` }}>
+      <div className="room-layer">
+        <img src="./assets/roomly-before.jpg" alt="Before: a white speaker on a wooden dresser" />
+      </div>
+      <div className="room-layer room-after">
+        <img src="./assets/roomly-after.jpg" alt="After: Roomly adds a clay vase with a plant" />
+      </div>
+      <span className="room-divider" aria-hidden="true"><i>&#8596;</i></span>
       <span className="room-logo"><img src="./assets/roomly-logo.png" alt="" /></span>
-      <span key={current} className="visual-tag right-4">{ROOM_STYLES[current].name}</span>
-    </button>
+      <span className={`visual-tag left-4 ${split < 20 ? "is-off" : ""}`}>After</span>
+      <span className={`visual-tag right-4 ${split > 80 ? "is-off" : ""}`}>Before</span>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        value={Math.round(split)}
+        aria-label="Compare the room before and after Roomly"
+        onPointerDown={() => setTouched(true)}
+        onChange={(e) => {
+          setTouched(true);
+          setSplit(Number(e.target.value));
+        }}
+      />
+    </div>
   );
 }
 
