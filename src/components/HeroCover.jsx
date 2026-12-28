@@ -62,7 +62,6 @@ export function HeroCover({ onOpenProject }) {
   const [isSmooth, setIsSmooth] = useState(false);
   const [manualOverride, setManualOverride] = useState(false);
   const [storyIdx, setStoryIdx] = useState(0);
-  const [voiceLabel, setVoiceLabel] = useState("Say Hi");
   const [clock, setClock] = useState({ time: "15:30", date: "Monday, December 14" });
 
   const isUnfolded = foldProgress > 0.6;
@@ -102,41 +101,10 @@ export function HeroCover({ onOpenProject }) {
     return () => window.removeEventListener("scroll", onScrollFold);
   }, [manualOverride]);
 
-  const speakGreeting = () => {
-    setVoiceLabel("Speaking...");
-    if (!("speechSynthesis" in window)) {
-      setTimeout(() => setVoiceLabel("Say Hi"), 1800);
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(PORTFOLIO.owner.greetingText);
-      const voices = window.speechSynthesis.getVoices();
-      const preferred =
-        voices.find((v) => /samantha|victoria|karen|zira|google.*female/i.test(v.name)) ||
-        voices.find((v) => v.lang && v.lang.startsWith("en"));
-      if (preferred) utter.voice = preferred;
-      utter.pitch = 1.08;
-      utter.rate = 0.98;
-      const reset = () => setVoiceLabel("Say Hi");
-      utter.onend = reset;
-      utter.onerror = reset;
-      window.speechSynthesis.speak(utter);
-      setTimeout(reset, 3400);
-    } catch {
-      setVoiceLabel("Say Hi");
-    }
-  };
-
-  const setFold = (open, triggerVoice = true) => {
+  const setFold = (open) => {
     setManualOverride(open);
     setIsSmooth(true);
     setFoldProgress(open ? 1 : 0);
-    if (open && triggerVoice) {
-      setTimeout(speakGreeting, 380);
-    } else if (!open && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
   };
 
   const cycleStory = (e) => {
@@ -226,19 +194,6 @@ export function HeroCover({ onOpenProject }) {
                 </div>
 
                 <div className="duo-app-row">
-                  <button
-                    type="button"
-                    className="duo-app-btn"
-                    id="voiceToggleBtn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      speakGreeting();
-                    }}
-                    title="Play voice greeting"
-                  >
-                    <span className="duo-app-icon icon-dark">&#128266;</span>
-                    <span className="duo-app-label">{voiceLabel}</span>
-                  </button>
                   <a href="#projects" className="duo-app-btn" onClick={(e) => e.stopPropagation()} title="See my projects">
                     <span className="duo-app-icon icon-emerald">&#9733;</span>
                     <span className="duo-app-label">Work</span>
@@ -258,7 +213,7 @@ export function HeroCover({ onOpenProject }) {
                     id="foldCloseBtn"
                     onClick={(e) => {
                       e.stopPropagation();
-                      setFold(false, false);
+                      setFold(false);
                     }}
                     title="Close iPhone Duo"
                   >
@@ -278,11 +233,11 @@ export function HeroCover({ onOpenProject }) {
               role="button"
               tabIndex={0}
               aria-label="Click to unfold portfolio phone cover"
-              onClick={() => setFold(!isUnfolded, true)}
+              onClick={() => setFold(!isUnfolded)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  setFold(!isUnfolded, true);
+                  setFold(!isUnfolded);
                 }
               }}
             >
@@ -419,7 +374,7 @@ export function HeroCover({ onOpenProject }) {
                     id="unfoldTriggerBtn"
                     onClick={(e) => {
                       e.stopPropagation();
-                      setFold(true, true);
+                      setFold(true);
                     }}
                   >
                     Scroll or click to unfold

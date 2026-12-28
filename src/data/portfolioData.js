@@ -3,8 +3,7 @@ export const PORTFOLIO = {
     name: "Dimpy Yadav",
     resumeUrl: "./assets/Dimpy_Yadav_CV.pdf",
     linkedinUrl: "https://www.linkedin.com/in/dimpyadav10/",
-    email: "dimpy.yadav2027@mastersunion.org",
-    greetingText: "Hey, I'm Dimpy! Welcome to my page."
+    email: "dimpy.yadav2027@mastersunion.org"
   },
 
   hero: {
