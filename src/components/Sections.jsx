@@ -109,9 +109,15 @@ export function ExperienceSection() {
             <div>
               <h3 className="display-type text-3xl sm:text-4xl">{job.company}</h3>
               <p className="mt-1 text-base text-zinc-600">{job.role}</p>
-              <ul className="mt-5 flex flex-wrap gap-2.5">
-                {job.points.map((pt) => <li key={pt} className="glass chip">{pt}</li>)}
-              </ul>
+              <p className="mt-3 max-w-xl text-lg">{job.impact}</p>
+              <dl className="impact-grid">
+                {job.numbers.map((n) => (
+                  <div key={n.label} className="glass impact-tile">
+                    <dt>{n.label}</dt>
+                    <dd className="display-type"><CountUp value={n.value} /></dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </Reveal>
         ))}

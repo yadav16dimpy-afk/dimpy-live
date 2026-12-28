@@ -27,7 +27,7 @@ export const PORTFOLIO = {
     line: "I help people do their best work. Then I build things on the side.",
     stats: [
       { value: "300+", label: "hires onboarded" },
-      { value: "50+", label: "programmes run" },
+      { value: "50+", label: "engagement programmes" },
       { value: "30%", label: "operating costs saved" },
       { value: "4+", label: "years of experience" }
     ]
@@ -43,13 +43,11 @@ export const PORTFOLIO = {
       link: { href: "https://www.myroomly.in/", label: "Visit Roomly" },
       line: "An AI app that gives your room a makeover.",
       metrics: [
-        { value: "71.8%", label: "scroll depth" },
-        { value: "10+", label: "iterations" }
+        { value: "10+", label: "product iterations" }
       ],
       points: [
-        "Led product strategy, design and execution from scratch.",
-        "Launched on Product Hunt with zero ad spend.",
-        "Average session of 2.22 minutes."
+        "Built from scratch: product strategy, design and execution.",
+        "Ran 10+ product iterations to make it easier to use."
       ]
     },
     {
@@ -64,9 +62,9 @@ export const PORTFOLIO = {
         { value: "₹30K", label: "in one day" }
       ],
       points: [
-        "Pivoted a dropshipping venture to makhana snacks.",
-        "Tested pricing live at our Cyber Hub stall.",
-        "Managed vendors to improve unit economics."
+        "Pivoted from lifestyle products to makhana and reached ₹1.3L revenue in 2 months.",
+        "Earned ₹30K in a single day at our Cyber Hub stall.",
+        "Tested pricing and managed vendors to improve unit economics."
       ]
     },
     {
@@ -80,8 +78,8 @@ export const PORTFOLIO = {
         { value: "300+", label: "new joiners" }
       ],
       points: [
-        "Overhauled the induction curriculum and communication.",
-        "Introduced peer buddies and clear orientation pathways."
+        "Overhauled induction and communication to get 300+ joiners productive sooner.",
+        "Set up peer buddies and structured orientation, company-wide."
       ]
     },
     {
@@ -92,12 +90,11 @@ export const PORTFOLIO = {
       title: "People, in numbers",
       line: "HR dashboards that help leaders decide.",
       metrics: [
-        { value: "5", label: "areas covered" },
-        { value: "80%+", label: "Aon certification score" }
+        { value: "3", label: "key metrics: headcount, attrition, pulse" }
       ],
       points: [
-        "Built dashboards across 5 areas, including headcount and attrition.",
-        "Standardised workforce reporting for leadership."
+        "Built interactive dashboards for headcount, attrition and pulse surveys.",
+        "Standardised workforce reporting so leaders get answers faster."
       ]
     }
   ],
@@ -106,14 +103,27 @@ export const PORTFOLIO = {
     {
       company: "Absolute",
       role: "Human Resource Executive",
-      period: "2022 – 2026",
-      points: ["Hired a 10-member founding team", "Ran 50+ employee programmes", "Cut costs 30% across 3 offices"]
+      period: "Jul 2022 – Jun 2026",
+      impact: "Helped the company earn Great Place to Work, two years running.",
+      numbers: [
+        { value: "300+", label: "hires onboarded" },
+        { value: "50+", label: "engagement programmes run" },
+        { value: "30%", label: "operating costs saved, across 3 offices" },
+        { value: "95%+", label: "participation in Women in Leadership" },
+        { value: "90%+", label: "completion of sales training for 50+ people" },
+        { value: "4", label: "months to roll out culture integration" }
+      ]
     },
     {
       company: "Fly Free Travel",
       role: "Operations Executive",
-      period: "2021",
-      points: ["200+ itineraries a month", "95% client satisfaction"]
+      period: "Mar – Dec 2021",
+      impact: "Kept travel clients happy while making daily operations run smoother.",
+      numbers: [
+        { value: "200+", label: "itineraries a month" },
+        { value: "50+", label: "corporate accounts and vendors" },
+        { value: "95%", label: "client satisfaction" }
+      ]
     }
   ],
 
@@ -132,14 +142,14 @@ export const PORTFOLIO = {
   ],
 
   education: [
-    { name: "Masters' Union", detail: "PGP, Human Resources & Organisation Strategy", period: "2026 – now" },
-    { name: "Aon Learning Center", detail: "Certified HR Analytics Ready (Distinguished)", period: "2025" },
-    { name: "GGSIPU, Delhi", detail: "BBA, CGPA 8.07", period: "2018 – 2021" }
+    { name: "Masters' Union", detail: "PGP, Human Resource & Organisation Behaviour. 30% scholarship", period: "2026 – now" },
+    { name: "Aon Learning Center", detail: "HR Analytics Certification", period: "Certified" },
+    { name: "GGSIPU, Delhi", detail: "BBA, CGPA 8.07, 1st Division", period: "2018 – 2021" }
   ],
 
   skills: [
-    ["HR Business Partnering", "Talent Acquisition", "Onboarding", "Employee Engagement", "Culture Building", "Performance Management", "L&D"],
-    ["HR Analytics", "Power BI", "Excel", "Keka HRMS", "HRIS & ATS", "Canva", "AI & Automation", "Product Management"]
+    ["HR Business Partnering", "Talent Acquisition", "Onboarding", "Employee Engagement", "Culture Building", "Performance Management", "Stakeholder Management", "Business Strategy"],
+    ["HR Analytics", "Attrition Dashboards", "MS Office", "Keka HRMS", "HRIS & ATS", "Canva", "AI & Automation", "Product Management"]
   ],
 
   hire: {
@@ -147,8 +157,8 @@ export const PORTFOLIO = {
     messages: [
       { from: "dimpy", text: "Hey, you made it to the end!" },
       { from: "you", text: "So, why should I hire you?" },
-      { from: "dimpy", text: "I know people. 300+ hires onboarded, and a 10-member team built from scratch." },
-      { from: "dimpy", text: "I know numbers. 30% costs saved across 3 offices." },
+      { from: "dimpy", text: "I know people. 300+ hires onboarded and 50+ engagement programmes run." },
+      { from: "dimpy", text: "I know numbers. 30% of operating costs saved across 3 offices." },
       { from: "dimpy", text: "And I build. Roomly, plus a snack venture that made ₹1.3L in 2 months." },
       { from: "dimpy", text: "Shall we talk?" }
     ]
